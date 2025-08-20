@@ -1,46 +1,105 @@
-# Getting Started with Create React App
+# Portfolio Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern portfolio website built with the MERN stack (MongoDB, Express.js, React, Node.js).
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Modern and responsive design using Material-UI
+- Smooth animations with Framer Motion
+- Contact form with backend integration
+- Project showcase with filtering options
+- About section with skills display
+- MongoDB database integration
+- RESTful API backend
 
-### `npm start`
+## Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Node.js (v14 or higher)
+- MongoDB installed and running locally
+- npm or yarn package manager
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Installation
 
-### `npm test`
+1. Clone the repository:
+```bash
+git clone <your-repo-url>
+cd portfolio
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Install frontend dependencies:
+```bash
+npm install
+```
 
-### `npm run build`
+3. Install backend dependencies:
+```bash
+cd backend
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. Create a `.env` file in the backend directory:
+```bash
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/portfolio
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Running the Application
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Start the backend server:
+```bash
+cd backend
+npm run dev
+```
 
-### `npm run eject`
+2. In a new terminal, start the frontend development server:
+```bash
+cd ..
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+The application will be available at:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```
+portfolio/
+  ├── backend/
+  │   ├── server.js
+  │   └── package.json
+  ├── public/
+  ├── src/
+  │   ├── components/
+  │   │   └── Navbar.js
+  │   ├── pages/
+  │   │   ├── Home.js
+  │   │   ├── About.js
+  │   │   ├── Projects.js
+  │   │   └── Contact.js
+  │   ├── App.js
+  │   └── index.js
+  ├── package.json
+  └── README.md
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Technologies Used
 
-## Learn More
+- Frontend:
+  - React.js
+  - Material-UI
+  - Framer Motion
+  - React Router
+  - Axios
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Backend:
+  - Node.js
+  - Express.js
+  - MongoDB
+  - Mongoose
+  - Cors
+  - Morgan
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Contributing
+
+Feel free to submit issues and enhancement requests.
