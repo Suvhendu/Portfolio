@@ -78,17 +78,17 @@ const Projects = () => {
       ]
     },
     {
-      title: 'Expense Project',
-      description: 'A React-based expense tracking application that helps users manage their financial transactions. Built with modern JavaScript and styled with CSS for a responsive user interface.',
+      title: 'LearnHub',
+      description: 'An interactive learning platform designed to provide comprehensive educational content with modern UI/UX. Features include course management, progress tracking, and responsive design for optimal learning experience across all devices.',
       image: '/images/LearnHub/Screenshot 2025-05-30 131754.png',
-      github: 'https://github.com/Suvhendu/ExpenseProject',
-      technologies: ['React.js', 'JavaScript', 'CSS3', 'HTML5'],
+      github: 'https://github.com/Suvhendu/learnhub',
+      technologies: ['React.js', 'JavaScript', 'CSS3', 'HTML5', 'Responsive Design'],
       features: [
-        'Expense tracking and management',
-        'Interactive UI components',
-        'Responsive design',
-        'Data visualization',
-        'Local storage integration'
+        'Interactive course interface',
+        'Progress tracking system',
+        'Modern responsive design',
+        'User-friendly navigation',
+        'Cross-platform compatibility'
       ]
     },
     {
