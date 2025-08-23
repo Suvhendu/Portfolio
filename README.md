@@ -26,15 +26,21 @@ git clone <your-repo-url>
 cd portfolio
 ```
 
-2. Install frontend dependencies:
+2. Install all dependencies (frontend and backend):
 ```bash
-npm install
+npm run install:all
 ```
 
-3. Install backend dependencies:
+Or install them separately:
 ```bash
-cd backend
+# Install root dependencies
 npm install
+
+# Install backend dependencies
+cd backend && npm install
+
+# Install frontend dependencies
+cd ../frontend && npm install
 ```
 
 4. Create a `.env` file in the backend directory:
@@ -45,16 +51,20 @@ MONGODB_URI=mongodb://localhost:27017/portfolio
 
 ## Running the Application
 
+### Option 1: Run both frontend and backend simultaneously
+```bash
+npm run dev
+```
+
+### Option 2: Run them separately
 1. Start the backend server:
 ```bash
-cd backend
-npm run dev
+npm run dev:backend
 ```
 
 2. In a new terminal, start the frontend development server:
 ```bash
-cd ..
-npm start
+npm run dev:frontend
 ```
 
 The application will be available at:
@@ -65,22 +75,21 @@ The application will be available at:
 
 ```
 portfolio/
-  ├── backend/
-  │   ├── server.js
-  │   └── package.json
-  ├── public/
-  ├── src/
-  │   ├── components/
-  │   │   └── Navbar.js
-  │   ├── pages/
-  │   │   ├── Home.js
-  │   │   ├── About.js
-  │   │   ├── Projects.js
-  │   │   └── Contact.js
-  │   ├── App.js
-  │   └── index.js
-  ├── package.json
-  └── README.md
+  ├── frontend/           # React frontend application
+  │   ├── public/         # Static assets
+  │   ├── src/            # React source code
+  │   │   ├── components/ # Reusable components
+  │   │   ├── pages/      # Page components
+  │   │   ├── App.js      # Main App component
+  │   │   └── index.js    # Entry point
+  │   ├── package.json    # Frontend dependencies
+  │   └── .gitignore      # Frontend-specific ignores
+  ├── backend/            # Node.js backend server
+  │   ├── server.js       # Express server
+  │   └── package.json    # Backend dependencies
+  ├── package.json        # Root project configuration
+  ├── .gitignore          # Root project ignores
+  └── README.md           # Project documentation
 ```
 
 ## Technologies Used
