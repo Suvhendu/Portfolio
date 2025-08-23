@@ -23,10 +23,17 @@ import CloseIcon from '@mui/icons-material/Close';
 import { motion } from 'framer-motion';
 
 const StyledAppBar = styled(AppBar)(({ theme }) => ({
-  background: 'rgba(255, 255, 255, 0.8)',
+  background: theme.palette.mode === 'dark' 
+    ? 'rgba(30, 30, 30, 0.9)' 
+    : 'rgba(255, 255, 255, 0.9)',
   backdropFilter: 'blur(10px)',
-  boxShadow: 'none',
-  borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
+  boxShadow: theme.palette.mode === 'dark'
+    ? '0px 2px 20px rgba(0, 0, 0, 0.3)'
+    : '0px 2px 20px rgba(0, 0, 0, 0.1)',
+  borderBottom: theme.palette.mode === 'dark'
+    ? '1px solid rgba(255, 255, 255, 0.1)'
+    : '1px solid rgba(0, 0, 0, 0.08)',
+  transition: 'all 0.3s ease-in-out',
 }));
 
 const NavButton = styled(Button)(({ theme, active }) => ({
@@ -35,6 +42,7 @@ const NavButton = styled(Button)(({ theme, active }) => ({
   fontWeight: 500,
   fontSize: '0.95rem',
   textTransform: 'none',
+  transition: 'all 0.3s ease-in-out',
   '&::after': {
     content: '""',
     position: 'absolute',
@@ -48,6 +56,10 @@ const NavButton = styled(Button)(({ theme, active }) => ({
   '&:hover::after': {
     width: '100%',
   },
+  '&:hover': {
+    color: theme.palette.primary.main,
+    transform: 'translateY(-1px)',
+  },
 }));
 
 const LogoText = styled(Typography)(({ theme }) => ({
@@ -57,6 +69,10 @@ const LogoText = styled(Typography)(({ theme }) => ({
   color: 'transparent',
   fontWeight: 700,
   fontSize: '1.5rem',
+  transition: 'all 0.3s ease-in-out',
+  '&:hover': {
+    transform: 'scale(1.05)',
+  },
 }));
 
 const HideOnScroll = (props) => {
@@ -98,11 +114,22 @@ const Navbar = () => {
         height: '100%',
         background: theme.palette.background.paper,
         py: 2,
+        transition: 'background 0.3s ease-in-out',
       }}
       onClick={handleDrawerToggle}
     >
       <Box sx={{ textAlign: 'right', px: 2, mb: 2 }}>
-        <IconButton onClick={handleDrawerToggle}>
+        <IconButton 
+          onClick={handleDrawerToggle}
+          sx={{
+            color: theme.palette.text.primary,
+            '&:hover': {
+              color: theme.palette.primary.main,
+              transform: 'scale(1.1)',
+            },
+            transition: 'all 0.3s ease-in-out',
+          }}
+        >
           <CloseIcon />
         </IconButton>
       </Box>
@@ -114,6 +141,13 @@ const Navbar = () => {
             to={item.path}
             sx={{
               color: activeTab === item.path ? theme.palette.primary.main : theme.palette.text.primary,
+              transition: 'all 0.3s ease-in-out',
+              '&:hover': {
+                backgroundColor: theme.palette.mode === 'dark' 
+                  ? 'rgba(255, 255, 255, 0.05)' 
+                  : 'rgba(0, 0, 0, 0.05)',
+                transform: 'translateX(5px)',
+              },
             }}
           >
             <ListItemText 
@@ -121,6 +155,7 @@ const Navbar = () => {
               primaryTypographyProps={{
                 sx: {
                   fontWeight: activeTab === item.path ? 600 : 400,
+                  transition: 'font-weight 0.3s ease-in-out',
                 },
               }}
             />
@@ -159,6 +194,15 @@ const Navbar = () => {
                   aria-label="open drawer"
                   edge="start"
                   onClick={handleDrawerToggle}
+                  sx={{
+                    '&:hover': {
+                      transform: 'scale(1.1)',
+                      backgroundColor: theme.palette.mode === 'dark' 
+                        ? 'rgba(255, 255, 255, 0.1)' 
+                        : 'rgba(0, 0, 0, 0.1)',
+                    },
+                    transition: 'all 0.3s ease-in-out',
+                  }}
                 >
                   <MenuIcon />
                 </IconButton>
@@ -197,7 +241,10 @@ const Navbar = () => {
         }}
         sx={{
           display: { xs: 'block', sm: 'none' },
-          '& .MuiDrawer-paper': { width: 240 },
+          '& .MuiDrawer-paper': { 
+            width: 240,
+            transition: 'background 0.3s ease-in-out',
+          },
         }}
       >
         {drawer}
